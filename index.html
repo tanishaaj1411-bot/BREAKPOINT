@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreakPoint — MBM University 48-Hour Hackathon</title>
+  <meta name="description"
+    content="BreakPoint: Ignite. Innovate. Deploy. A 48-hour college-level hackathon organized by MBM University on 14 Feb 2027 with a ₹300000 prize pool." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Background ambiance: faint square grid + subtle radial glow -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--mid" aria-hidden="true"></div>
+
+  <!-- Floating Centered Pill Navbar -->
+  <header class="nav-wrapper">
+    <nav class="pill-nav" aria-label="Primary Navigation">
+      <a href="#home" class="pill-nav__brand" aria-label="BreakPoint Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="navBrandText">BreakPoint</span>
+      </a>
+
+      <ul class="pill-nav__links" id="navLinks"></ul>
+
+      <div class="pill-nav__actions">
+        <a href="#register" class="btn btn--primary btn--nav js-register-trigger" id="navRegisterBtn">
+          Register
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-menu__links" id="mobileNavLinks"></ul>
+      <a href="#register" class="btn btn--primary btn--full js-register-trigger" id="mobileRegisterBtn">
+        Register Now
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── HERO SECTION ─────────────────────────────────────────────────── -->
+    <section class="hero section" id="home">
+      <div class="container hero__grid">
+        <!-- Left Content -->
+        <div class="hero__content reveal">
+          <div class="hero__meta-pill">
+            <span class="meta-pulse" aria-hidden="true"></span>
+            <span id="heroDateVenue">14 FEB 2027 • MBM University Campus</span>
+          </div>
+
+          <!-- Futuristic Event Wordmark -->
+          <div class="wordmark" aria-label="Event Title">
+            <span class="wordmark__brackets" aria-hidden="true">&lt;/&gt;</span>
+            <h1 class="wordmark__text" id="heroWordmark" data-text="BreakPoint">BreakPoint</h1>
+          </div>
+
+          <!-- Two-line Bold Tagline -->
+          <h2 class="hero__tagline" id="heroTagline">
+            <span class="tagline-line" id="taglineLine1">Ignite. Innovate.</span>
+            <span class="tagline-line tagline-line--accent" id="taglineLine2">Deploy.</span>
+          </h2>
+
+          <!-- 3 Key Bullet Points -->
+          <ul class="hero__bullets" id="heroBullets"></ul>
+
+          <!-- Primary CTA -->
+          <div class="hero__cta-row">
+            <a href="#register" class="btn btn--primary btn--lg js-register-trigger" id="heroRegisterBtn">
+              Register Now - ₹799/team
+            </a>
+            <a href="#tracks" class="btn btn--ghost btn--lg">
+              Explore Tracks
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Illustration: Original Flat SVG of Students Designing & Coding Together -->
+        <div class="hero__visual reveal" style="--reveal-delay: 120ms;">
+          <div class="illustration-frame">
+            <svg class="hero-svg" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Flat illustration of students designing and coding together">
+              <defs>
+                <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6674F4" />
+                  <stop offset="100%" stop-color="#8F9BFF" />
+                </linearGradient>
+                <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6674F4" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#6674F4" stop-opacity="0.03" />
+                </linearGradient>
+                <linearGradient id="cardSurface" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#EDF0FF" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle Backdrop Aura & Floor Line -->
+              <ellipse cx="325" cy="245" rx="235" ry="170" fill="url(#screenGlow)" />
+              <line x1="65" y1="418" x2="575" y2="418" stroke="#2D325A" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Floating Grid / Code Badges -->
+              <g class="svg-float-slow">
+                <rect x="66" y="102" width="48" height="48" rx="12" fill="#13162D" stroke="#363E7A"
+                  stroke-width="1.5" />
+                <text x="90" y="133" text-anchor="middle" fill="#A7B0FF" font-family="Poppins, sans-serif"
+                  font-size="20" font-weight="700">A</text>
+              </g>
+
+              <g class="svg-float-fast">
+                <rect x="134" y="64" width="42" height="42" rx="10" fill="#13162D" stroke="#6674F4" stroke-opacity="0.5"
+                  stroke-width="1.5" />
+                <path d="M148 80L142 85L148 90M162 80L168 85L162 90M157 77L153 93" stroke="#6674F4" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <g class="svg-float-slow">
+                <rect x="526" y="96" width="46" height="46" rx="11" fill="#13162D" stroke="#363E7A"
+                  stroke-width="1.5" />
+                <text x="549" y="126" text-anchor="middle" fill="#E5E8FF" font-family="Poppins, sans-serif"
+                  font-size="19" font-weight="700">T</text>
+                <circle cx="526" cy="96" r="3" fill="#6674F4" />
+                <circle cx="572" cy="96" r="3" fill="#6674F4" />
+                <circle cx="526" cy="142" r="3" fill="#6674F4" />
+                <circle cx="572" cy="142" r="3" fill="#6674F4" />
+              </g>
+
+              <g class="svg-float-fast">
+                <rect x="466" y="48" width="44" height="36" rx="9" fill="#1B2042" stroke="#6674F4" stroke-opacity="0.45"
+                  stroke-width="1.5" />
+                <text x="488" y="72" text-anchor="middle" fill="#8C97FF" font-family="Poppins, sans-serif"
+                  font-size="14" font-weight="600">{ }</text>
+              </g>
+
+              <!-- Main Central Collaboration Canvas / IDE Window -->
+              <g>
+                <rect x="184" y="94" width="286" height="202" rx="14" fill="url(#cardSurface)" />
+                <!-- Window Top Bar -->
+                <rect x="184" y="94" width="286" height="28" rx="14" fill="#DCE1FF" />
+                <rect x="184" y="110" width="286" height="12" fill="#DCE1FF" />
+                <circle cx="204" cy="108" r="4.5" fill="#6674F4" />
+                <circle cx="219" cy="108" r="4.5" fill="#9AA4F8" />
+                <circle cx="234" cy="108" r="4.5" fill="#BAC1FA" />
+                <!-- Top Right Code Pill inside Window -->
+                <rect x="380" y="102" width="74" height="12" rx="6" fill="#B8C0FB" />
+
+                <!-- Left Code / Chart Card Inside Canvas -->
+                <rect x="202" y="138" width="132" height="92" rx="10" fill="#EEF1FF" stroke="#CFD5FC"
+                  stroke-width="1.5" />
+                <path d="M214 210L242 184L268 196L298 160L322 174" stroke="#6674F4" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="242" cy="184" r="4" fill="#6674F4" />
+                <circle cx="298" cy="160" r="4" fill="#181C3A" />
+                <rect x="214" y="148" width="46" height="7" rx="3.5" fill="#6674F4" fill-opacity="0.4" />
+
+                <!-- Right Terminal / UI Preview Block -->
+                <rect x="348" y="138" width="104" height="54" rx="10" fill="#151833" />
+                <rect x="358" y="149" width="44" height="5" rx="2.5" fill="#6674F4" />
+                <rect x="358" y="160" width="76" height="4.5" rx="2.25" fill="#8C97FF" fill-opacity="0.65" />
+                <rect x="358" y="170" width="58" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.5" />
+
+                <!-- Mini Component Cards Below -->
+                <rect x="348" y="202" width="48" height="28" rx="7" fill="#6674F4" fill-opacity="0.16" stroke="#6674F4"
+                  stroke-opacity="0.4" stroke-width="1.2" />
+                <rect x="404" y="202" width="48" height="28" rx="7" fill="#E2E6FF" />
+
+                <!-- Bottom Progress / Layout Bar -->
+                <rect x="202" y="244" width="74" height="34" rx="8" fill="#E3E7FF" />
+                <rect x="288" y="244" width="76" height="34" rx="8" fill="#E3E7FF" />
+                <rect x="376" y="244" width="76" height="34" rx="8" fill="url(#accentGrad)" />
+                <rect x="392" y="258" width="44" height="6" rx="3" fill="#FFFFFF" />
+              </g>
+
+              <!-- Vertical UI Palette Board (Held by Left Student) -->
+              <g>
+                <rect x="136" y="210" width="58" height="148" rx="12" fill="#FFFFFF" />
+                <rect x="145" y="222" width="40" height="22" rx="6" fill="#6674F4" />
+                <rect x="145" y="252" width="40" height="22" rx="6" fill="#8F9BFF" />
+                <rect x="145" y="282" width="40" height="22" rx="6" fill="#B8C1FF" />
+                <rect x="145" y="312" width="40" height="22" rx="6" fill="#E2E6FF" />
+              </g>
+
+              <!-- Decorative Plants Left & Right -->
+              <g>
+                <path d="M88 418L82 392H106L100 418H88Z" fill="#23284D" />
+                <path d="M94 392C94 374 78 364 70 370C64 376 76 388 94 392Z" fill="#6674F4" fill-opacity="0.7" />
+                <path d="M94 392C94 368 106 356 116 364C122 370 110 386 94 392Z" fill="#A0AAFF" fill-opacity="0.8" />
+                <path d="M94 392C90 366 94 348 100 350C106 352 102 374 94 392Z" fill="#DCE1FF" />
+              </g>
+
+              <g>
+                <path d="M532 418L526 390H552L546 418H532Z" fill="#23284D" />
+                <path d="M539 390C536 368 518 358 512 366C508 372 522 384 539 390Z" fill="#A0AAFF" fill-opacity="0.8" />
+                <path d="M539 390C544 364 560 356 566 364C570 372 554 386 539 390Z" fill="#6674F4"
+                  fill-opacity="0.75" />
+                <path d="M539 390C538 360 542 342 548 346C554 350 546 372 539 390Z" fill="#DCE1FF" />
+              </g>
+
+              <!-- Student 1 (Left, Standing Designer Holding Component Palette) -->
+              <g>
+                <!-- Legs -->
+                <path d="M114 316L108 412H121L127 336L137 412H150L143 316H114Z" fill="#1C2042" />
+                <!-- Shoes -->
+                <ellipse cx="113" cy="415" rx="9" ry="4" fill="#6674F4" />
+                <ellipse cx="145" cy="415" rx="9" ry="4" fill="#6674F4" />
+                <!-- Torso / Hoodie -->
+                <path d="M104 242C104 228 116 220 129 220C143 220 153 230 153 245L148 320H110L104 242Z"
+                  fill="#323868" />
+                <!-- Arm reaching to UI board -->
+                <path d="M142 238L168 258L162 268L134 252Z" fill="#3E4680" />
+                <circle cx="168" cy="264" r="5.5" fill="#F2C6B4" />
+                <!-- Head & Hair -->
+                <circle cx="129" cy="197" r="16" fill="#F2C6B4" />
+                <path
+                  d="M113 196C113 183 123 176 135 178C144 180 148 189 145 198C141 190 132 187 122 190C117 192 114 196 113 196Z"
+                  fill="#181B36" />
+                <circle cx="114" cy="186" r="8" fill="#181B36" />
+              </g>
+
+              <!-- Student 2 (Center, Seated Cross-Legged Coding on Laptop) -->
+              <g>
+                <!-- Cushion / Beanbag Shadow -->
+                <ellipse cx="292" cy="412" rx="54" ry="8" fill="#0E1126" />
+                <!-- Crossed Legs -->
+                <path
+                  d="M248 394C256 376 286 372 308 380C328 386 336 402 326 410C314 416 266 416 250 408C244 404 244 398 248 394Z"
+                  fill="#1A1E3D" />
+                <!-- Hoodie Torso -->
+                <path d="M266 324C266 310 278 302 292 302C306 302 318 310 318 324L322 384H262L266 324Z"
+                  fill="url(#accentGrad)" />
+                <!-- Arms typing -->
+                <path d="M270 330L256 364L276 370L284 344Z" fill="#7D89F8" />
+                <path d="M314 330L328 364L308 370L300 344Z" fill="#7D89F8" />
+                <!-- Head -->
+                <circle cx="292" cy="283" r="15" fill="#F2C6B4" />
+                <path
+                  d="M277 282C277 270 286 264 297 265C305 266 309 274 307 283C302 277 293 275 284 278C280 279 278 282 277 282Z"
+                  fill="#181B36" />
+                <!-- Glowing Laptop -->
+                <path d="M268 354H316L312 382H272L268 354Z" fill="#E6EAFF" />
+                <rect x="262" y="382" width="60" height="5" rx="2.5" fill="#9AA4F8" />
+                <circle cx="292" cy="368" r="3.5" fill="#6674F4" />
+              </g>
+
+              <!-- Stacked Project Folders / Books next to seated student -->
+              <g>
+                <rect x="358" y="366" width="54" height="52" rx="6" fill="#232957" />
+                <rect x="366" y="356" width="12" height="62" rx="3" fill="#6674F4" />
+                <rect x="382" y="360" width="12" height="58" rx="3" fill="#8C97FF" />
+                <rect x="398" y="366" width="12" height="52" rx="3" fill="#B7BFFF" />
+              </g>
+
+              <!-- Student 3 (Right, Standing Collaborator Pointing & Deploying) -->
+              <g>
+                <!-- Legs -->
+                <path d="M466 318L456 412H469L482 340L496 412H509L497 318H466Z" fill="#1A1E3D" />
+                <!-- Shoes -->
+                <ellipse cx="461" cy="415" rx="9" ry="4" fill="#6674F4" />
+                <ellipse cx="503" cy="415" rx="9" ry="4" fill="#6674F4" />
+                <!-- Torso / Jacket -->
+                <path d="M460 242C460 228 472 220 486 220C500 220 510 230 510 244L504 320H464L460 242Z"
+                  fill="#2C3260" />
+                <!-- Accent Sash / Lanyard -->
+                <path d="M474 224L494 318" stroke="#6674F4" stroke-width="4" stroke-linecap="round" />
+                <!-- Arm pointing to screen -->
+                <path d="M466 238L434 214L441 204L474 226Z" fill="#3B427A" />
+                <circle cx="436" cy="208" r="5" fill="#F2C6B4" />
+                <!-- Right Arm holding stylus/tablet -->
+                <path d="M504 238L526 266L515 274L496 250Z" fill="#3B427A" />
+                <!-- Head & Hair -->
+                <circle cx="484" cy="197" r="15.5" fill="#F2C6B4" />
+                <path
+                  d="M468 197C469 182 479 175 491 177C500 179 504 188 500 198C496 190 487 187 477 190C472 192 469 195 468 197Z"
+                  fill="#181B36" />
+                <path d="M495 186C504 188 510 198 508 212C502 208 498 200 495 186Z" fill="#181B36" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 1. HACKATHON TRACKS ──────────────────────────────────────────── -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="tracksEyebrow">THEMES &amp; DOMAINS</span>
+          <h2 class="section-title" id="tracksTitle">Hackathon Tracks</h2>
+          <p class="section-subtitle" id="tracksSubtitle"></p>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── 2. EVENT TIMELINE ────────────────────────────────────────────── -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="timelineEyebrow">SCHEDULE</span>
+          <h2 class="section-title" id="timelineTitle">Event Timeline</h2>
+          <p class="section-subtitle" id="timelineSubtitle"></p>
+        </div>
+
+        <div class="timeline" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- ── 3. PRIZES ────────────────────────────────────────────────────── -->
+    <section class="section" id="prizes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="prizesEyebrow">REWARDS</span>
+          <h2 class="section-title" id="prizesTitle">Prizes &amp; Perks</h2>
+          <p class="section-subtitle" id="prizesSubtitle"></p>
+        </div>
+
+        <div class="prizes-grid" id="prizesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── 4. GALLERY ───────────────────────────────────────────────────── -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="galleryEyebrow">MOMENTS</span>
+          <h2 class="section-title" id="galleryTitle">Hackathon Gallery</h2>
+          <p class="section-subtitle" id="gallerySubtitle"></p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── 5. FAQ ───────────────────────────────────────────────────────── -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="faqEyebrow">GOT QUESTIONS?</span>
+          <h2 class="section-title" id="faqTitle">Frequently Asked Questions</h2>
+          <p class="section-subtitle" id="faqSubtitle"></p>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ── 5b. INQUIRIES FORM ───────────────────────────────────────────── -->
+    <section class="section" id="inquire">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="inquiryEyebrow">INQUIRIES</span>
+          <h2 class="section-title" id="inquiryTitle">Send Us an Inquiry</h2>
+          <p class="section-subtitle" id="inquirySubtitle"></p>
+        </div>
+
+        <form class="form-card reveal" id="inquiryForm" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="form-field">
+              <label for="inqName">Full Name *</label>
+              <input class="form-input" id="inqName" name="name" type="text" placeholder="Aarav Sharma" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-field">
+              <label for="inqEmail">Email Address *</label>
+              <input class="form-input" id="inqEmail" name="email" type="email" placeholder="aarav@college.edu" required />
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="form-field">
+              <label for="inqPhone">Phone Number (Optional)</label>
+              <input class="form-input" id="inqPhone" name="phone" type="tel" placeholder="+91 98765 43210" maxlength="25" />
+            </div>
+            <div class="form-field">
+              <label for="inqSubject">Subject *</label>
+              <input class="form-input" id="inqSubject" name="subject" type="text" placeholder="Team eligibility / Sponsorship / Stay" required minlength="2" maxlength="160" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inqMessage">Your Message *</label>
+            <textarea class="form-textarea" id="inqMessage" name="message" rows="4" placeholder="Tell us how we can help..." required minlength="5" maxlength="2000"></textarea>
+          </div>
+
+          <div class="form-feedback" id="inquiryFeedback" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg" id="inquirySubmitBtn">
+              Send Inquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 6. FOOTER ──────────────────────────────────────────────────────── -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <div class="footer__brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span id="footerEventName">BreakPoint</span>
+          </div>
+          <p class="footer__desc" id="footerDesc"></p>
+          <div class="footer__socials" id="footerSocials"></div>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Quick Links</h3>
+          <ul class="footer__list" id="footerQuickLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tracks">Themes</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#prizes">Prizes</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#inquire">Inquiries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Contact Us</h3>
+          <ul class="footer__list" id="footerContacts"></ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Venue Address</h3>
+          <address class="footer__address" id="footerAddress"></address>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p id="footerCopyright"></p>
+        <a href="#home" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Team Registration Modal (Connected to Supabase) -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
+    <div class="modal modal--wide">
+      <button class="modal__close" id="modalCloseBtn" type="button" aria-label="Close registration modal">
+        ×
+      </button>
+      <span class="section-eyebrow">TEAM REGISTRATION</span>
+      <h3 class="modal__title" id="modalTitle">Register for BreakPoint</h3>
+      <p class="modal__text">
+        <strong id="modalEventMeta">BreakPoint • 14 FEB 2027</strong> at <strong id="modalOrganizer">MBM UNIVERSITY</strong>
+      </p>
+
+      <div class="modal__summary">
+        <div>
+          <span>Entry Fee</span>
+          <strong id="modalFee">₹799 / team of 4</strong>
+        </div>
+        <div>
+          <span>Prize Pool</span>
+          <strong id="modalPrize">₹300000</strong>
+        </div>
+      </div>
+
+      <form class="reg-form" id="registrationForm" novalidate>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label for="regTeamName">Team Name *</label>
+            <input class="form-input" id="regTeamName" name="team_name" type="text" placeholder="ByteBuilders" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-field">
+            <label for="regTrack">Hackathon Track *</label>
+            <select class="form-select" id="regTrack" name="track" required></select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="regCollege">College / University Name *</label>
+          <input class="form-input" id="regCollege" name="college_name" type="text" placeholder="MBM University, Jodhpur" required minlength="2" maxlength="160" />
+        </div>
+
+        <div class="form-section-label">Team Leader (Member 1)</div>
+        <div class="form-grid form-grid--3">
+          <div class="form-field">
+            <label for="regLeaderName">Full Name *</label>
+            <input class="form-input" id="regLeaderName" name="leader_name" type="text" placeholder="Riya Verma" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-field">
+            <label for="regLeaderEmail">Email *</label>
+            <input class="form-input" id="regLeaderEmail" name="leader_email" type="email" placeholder="riya@mbm.ac.in" required />
+          </div>
+          <div class="form-field">
+            <label for="regLeaderPhone">Phone *</label>
+            <input class="form-input" id="regLeaderPhone" name="leader_phone" type="tel" placeholder="+91 98765 43210" required minlength="7" maxlength="25" />
+          </div>
+        </div>
+
+        <div class="form-section-label">Teammates (Members 2 – 4)</div>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label for="regM2Name">Member 2 Name *</label>
+            <input class="form-input" id="regM2Name" name="member_2_name" type="text" placeholder="Kabir Mehta" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-field">
+            <label for="regM2Email">Member 2 Email *</label>
+            <input class="form-input" id="regM2Email" name="member_2_email" type="email" placeholder="kabir@mbm.ac.in" required />
+          </div>
+          <div class="form-field">
+            <label for="regM3Name">Member 3 Name *</label>
+            <input class="form-input" id="regM3Name" name="member_3_name" type="text" placeholder="Ananya Joshi" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-field">
+            <label for="regM3Email">Member 3 Email *</label>
+            <input class="form-input" id="regM3Email" name="member_3_email" type="email" placeholder="ananya@mbm.ac.in" required />
+          </div>
+          <div class="form-field">
+            <label for="regM4Name">Member 4 Name *</label>
+            <input class="form-input" id="regM4Name" name="member_4_name" type="text" placeholder="Devansh Patel" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-field">
+            <label for="regM4Email">Member 4 Email *</label>
+            <input class="form-input" id="regM4Email" name="member_4_email" type="email" placeholder="devansh@mbm.ac.in" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="regIdea">Brief Idea / Tech Stack (Optional)</label>
+          <textarea class="form-textarea" id="regIdea" name="project_idea" rows="2" placeholder="One or two lines about what you plan to build..." maxlength="1500"></textarea>
+        </div>
+
+        <div class="form-feedback" id="regFeedback" role="status" aria-live="polite"></div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="regSubmitBtn">Submit Team Registration</button>
+        </div>
+      </form>
+
+      <div class="reg-success" id="regSuccessPanel" hidden>
+        <div class="reg-success__icon" aria-hidden="true">✓</div>
+        <h4 class="reg-success__title">Team Registered!</h4>
+        <p class="reg-success__text" id="regSuccessText">
+          Your team registration has been saved. See you at BreakPoint!
+        </p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="regAnotherBtn">Register Another Team</button>
+          <button type="button" class="btn btn--primary" id="regDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
